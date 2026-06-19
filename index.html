@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+    <title>冰球突破 – 站点介绍与可信说明</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: #f4f9fd;
+            color: #1f2c39;
+            line-height: 1.6;
+            padding: 2rem 1.2rem;
+            min-height: 100vh;
+        }
+
+        .page-wrap {
+            max-width: 1160px;
+            margin: 0 auto;
+        }
+
+        /* 主视觉区 – 网格卡片式hero */
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.8rem;
+            margin-bottom: 3rem;
+        }
+
+        .hero-card {
+            background: linear-gradient(145deg, #e9f2f7, #dce9f0);
+            border-radius: 28px;
+            padding: 2.2rem 1.8rem;
+            box-shadow: 0 12px 24px -8px rgba(0, 30, 50, 0.08);
+            border: 1px solid rgba(0, 130, 130, 0.1);
+            transition: all 0.2s ease;
+        }
+
+        .hero-card h1 {
+            font-size: 2.4rem;
+            font-weight: 500;
+            letter-spacing: -0.02em;
+            color: #0e4b4b;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero-card .sub {
+            font-size: 1.1rem;
+            color: #2d4a5a;
+            max-width: 34rem;
+            border-left: 3px solid #268e8e;
+            padding-left: 1rem;
+        }
+
+        .hero-visual {
+            background: #ffffffd6;
+            backdrop-filter: blur(4px);
+            border-radius: 28px;
+            padding: 1.8rem 1.5rem;
+            box-shadow: 0 6px 16px -6px rgba(56, 128, 128, 0.12);
+            border: 1px solid rgba(38, 142, 142, 0.2);
+        }
+
+        .hero-visual p {
+            font-size: 1rem;
+            color: #1d3b3b;
+        }
+
+        .hero-visual strong {
+            color: #116a6a;
+        }
+
+        /* 信息卡片网格 */
+        .card-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.6rem;
+            margin: 2.8rem 0 3rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 24px;
+            padding: 1.8rem 1.6rem;
+            box-shadow: 0 6px 20px -8px rgba(0, 70, 70, 0.06);
+            border: 1px solid #e4edf0;
+            transition: box-shadow 0.2s;
+        }
+
+        .card:hover {
+            box-shadow: 0 10px 28px -10px rgba(0, 100, 100, 0.12);
+        }
+
+        .card h3 {
+            font-size: 1.3rem;
+            font-weight: 500;
+            color: #155b5b;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .card h3::before {
+            content: "▹";
+            color: #2fa1a1;
+            font-size: 1.4rem;
+        }
+
+        .card p, .card li {
+            color: #30444e;
+            font-size: 0.98rem;
+        }
+
+        .card ul {
+            list-style: none;
+            padding-left: 0.2rem;
+            margin-top: 0.6rem;
+        }
+
+        .card li {
+            padding: 0.2rem 0;
+            position: relative;
+            padding-left: 1.2rem;
+        }
+
+        .card li::before {
+            content: "•";
+            color: #3aa8a8;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        /* 双栏卡片 (适合人群 + 可信说明) */
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.6rem;
+            margin: 1.8rem 0 2.6rem;
+        }
+
+        .info-card {
+            background: #fafdff;
+            border-radius: 24px;
+            padding: 1.6rem 1.4rem;
+            border: 1px solid #ddecf0;
+            box-shadow: 0 4px 12px -6px rgba(0, 80, 80, 0.04);
+        }
+
+        .info-card h4 {
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: #1b6565;
+            margin-bottom: 0.75rem;
+            border-bottom: 1px dashed #b7d5d9;
+            padding-bottom: 0.4rem;
+        }
+
+        .info-card p {
+            color: #2b444f;
+        }
+
+        .badge-trust {
+            display: inline-block;
+            background: #d7ecec;
+            color: #125252;
+            padding: 0.2rem 1rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 0.01em;
+        }
+
+        /* 自然链接段落 */
+        .link-section {
+            background: #e6f2f4;
+            border-radius: 28px;
+            padding: 1.7rem 1.8rem;
+            margin: 2.2rem 0 1.8rem;
+            border: 1px solid #b9d6db;
+        }
+
+        .link-section p {
+            color: #183b41;
+            font-size: 1.02rem;
+        }
+
+        .link-section a {
+            color: #116464;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1.5px solid #4baaaa;
+            padding-bottom: 1px;
+        }
+
+        .link-section a:hover {
+            color: #0b4f4f;
+            border-bottom-color: #0b6f6f;
+        }
+
+        /* FAQ 摘要 */
+        .faq-mini {
+            background: white;
+            border-radius: 24px;
+            padding: 1.5rem 1.5rem;
+            margin-top: 1rem;
+            box-shadow: 0 2px 8px rgba(0, 50, 50, 0.02);
+            border: 1px solid #e1edf0;
+        }
+
+        .faq-mini details {
+            margin: 0.6rem 0;
+            border-bottom: 1px solid #e6f0f2;
+            padding-bottom: 0.5rem;
+        }
+
+        .faq-mini details:last-of-type {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .faq-mini summary {
+            font-weight: 500;
+            color: #155b5b;
+            cursor: pointer;
+            padding: 0.2rem 0;
+            list-style: none;
+        }
+
+        .faq-mini summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .faq-mini summary::before {
+            content: "+ ";
+            color: #3ba1a1;
+            font-weight: bold;
+        }
+
+        .faq-mini details[open] summary::before {
+            content: "– ";
+        }
+
+        .faq-mini .answer {
+            color: #2f4b55;
+            margin-top: 0.3rem;
+            padding-left: 0.8rem;
+            font-size: 0.95rem;
+        }
+
+        /* 响应式 */
+        @media (min-width: 600px) {
+            .hero-grid {
+                grid-template-columns: 2fr 1.2fr;
+            }
+            .card-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .two-col {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (min-width: 860px) {
+            body {
+                padding: 3rem 2.5rem;
+            }
+            .hero-card h1 {
+                font-size: 2.8rem;
+            }
+            .card-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        /* 小细节 */
+        .footnote {
+            text-align: center;
+            font-size: 0.9rem;
+            color: #5b797f;
+            margin-top: 3rem;
+            border-top: 1px solid #d0e2e6;
+            padding-top: 1.5rem;
+        }
+
+        .footnote a {
+            color: #186969;
+            text-decoration: none;
+            border-bottom: 1px dotted #3f9191;
+        }
+
+        .footnote a:hover {
+            color: #0a4f4f;
+        }
+    </style>
+</head>
+<body>
+<div class="page-wrap">
+
+    <!-- 主视觉区：网格卡片 -->
+    <div class="hero-grid">
+        <div class="hero-card">
+            <h1>冰球突破</h1>
+            <div class="sub">一个围绕冰与球类策略的站点，逐步积累可信说明与内容记录。</div>
+            <p style="margin-top: 1.2rem; color: #2b5c5c;">站点定位偏向于信息整合与玩法拆解，不渲染速成，不强调胜负。</p>
+        </div>
+        <div class="hero-visual">
+            <p><strong>m-breakaway.com</strong> 搭建于稳定的内容框架之上，整体围绕冰球突破这一主题提供多角度内容。站内数据与说明均保持可追溯，不做模糊承诺。</p>
+            <p style="margin-top: 0.8rem; font-size: 0.9rem; background: #e5f1f1; padding: 0.4rem 1rem; border-radius: 40px; display: inline-block;">📋 近期更新：2025 · 春</p>
+        </div>
+    </div>
+
+    <!-- 信息卡片网格：用途 / 特点 / 场景 -->
+    <div class="card-grid">
+        <div class="card">
+            <h3>用途范围</h3>
+            <p>适合用于了解冰球突破相关的基本规则、常见术语、以及不同模式下的策略参考。站内内容以说明性为主，不包含诱导性下载或注册链。</p>
+            <ul>
+                <li>基础规则与界面指引</li>
+                <li>术语与计分方式</li>
+                <li>模式变化简析</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h3>内容特点</h3>
+            <p>每一个卡片或章节都经过编排，避免冗余。表述上力求平稳，不夸大收益或成功率。站点整体保持对信息的克制呈现。</p>
+            <ul>
+                <li>非营销导向，重说明</li>
+                <li>段落简短，方便速览</li>
+                <li>结构稳定，更新有迹</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h3>适用场景</h3>
+            <p>当你需要一份关于冰球突破的结构化参考，或想了解不同设定下的大致逻辑，这个站点可以作为一个安静的起点。</p>
+            <ul>
+                <li>个人兴趣探究</li>
+                <li>内容对比与梳理</li>
+                <li>规则轻科普</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 双栏：适合人群 + 可信说明 -->
+    <div class="two-col">
+        <div class="info-card">
+            <h4>👥 适合人群</h4>
+            <p>对冰球突破这一主题有初步好奇、想浏览整理后信息的浏览者；也适合希望避开喧闹推销、只想安静阅读说明的人。内容不预设专业门槛，但保持一定信息密度。</p>
+            <p style="margin-top: 0.6rem;">无论你是刚接触，还是想核对某些细节，都可以在站点中找到对应的卡片或段落。</p>
+        </div>
+        <div class="info-card">
+            <h4>🔍 可信说明</h4>
+            <p><span class="badge-trust">非商业性质</span> 站点不嵌入第三方推广链接，不收集用户隐私。所有内容均基于公开资料与自主整理编写。</p>
+            <p style="margin-top: 0.8rem;">每一段信息都标注了参考来源或逻辑依据，不编造数据。未来如有调整会保留更新记录。</p>
+        </div>
+    </div>
+
+    <!-- 自然链接段落（嵌入冰球突破） -->
+    <div class="link-section">
+        <p>如果你正在寻找一个以信息梳理为主的站点，<a href="https://m-breakaway.com">冰球突破</a>的内容方向从一开始就围绕稳定、可读和真实展开。没有浮夸的标语，没有催促式的行动点，只有一个个安静的卡片和段落等你翻阅。</p>
+        <p style="margin-top: 0.8rem;">站点设计上使用了蓝绿色点缀与网格卡片布局，移动端也做了适配，无论设备大小都能获得一致的阅读体验。</p>
+    </div>
+
+    <!-- FAQ 摘要（三个小问题） -->
+    <div class="faq-mini">
+        <h4 style="color: #155b5b; font-weight: 500; margin-bottom: 0.6rem;">❓ 常见简短问答</h4>
+        <details>
+            <summary>这个站点是做什么的？</summary>
+            <div class="answer">主要围绕冰球突破进行说明整理，提供规则、术语、模式变化等参考内容，不带销售或注册引导。</div>
+        </details>
+        <details>
+            <summary>内容可信吗？</summary>
+            <div class="answer">所有内容均基于公开资料与自主梳理，不添加未经核实的论断。站点内不嵌入广告或跟踪代码。</div>
+        </details>
+        <details>
+            <summary>适合新手吗？</summary>
+            <div class="answer">是的，段落简短，从基础开始，同时也包含一些结构化的分类，方便不同阶段的读者按需浏览。</div>
+        </details>
+    </div>
+
+    <!-- 轻脚注 -->
+    <div class="footnote">
+        <span>m-breakaway.com &nbsp;·&nbsp; 信息卡片式介绍页</span><br>
+        <span style="font-size: 0.85rem; color: #6b8c91;">页面内容由站点自主编写，每次变化结构与节奏 · 冰球突破</span>
+    </div>
+
+</div>
+</body>
+</html>

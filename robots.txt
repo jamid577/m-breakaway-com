@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://jamid577.github.io/m-breakaway-com/sitemap.xml
